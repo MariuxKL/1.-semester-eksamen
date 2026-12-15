@@ -1,10 +1,13 @@
 def parse_linux_log(line):
     parts = line.split() #Splitter ved et eller flere mellemrum
-
-    timestamp = parts[0] + " " + parts[1] + " " + parts[2]
-    host = parts[3]
-    proces_pid = parts[4]
-            
+    
+    if len(parts) >= 5:
+        timestamp = parts[0] + " " + parts[1] + " " + parts[2]
+        host = parts[3]
+        proces_pid = parts[4]
+    else:
+        return None
+    
     event_types = []
     if "Failed password" in line:
         event_types.append("Mislykkede SSH-login")

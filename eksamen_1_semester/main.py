@@ -48,6 +48,7 @@ if Path(file_path).is_file():
     Mislykkede_SSH_login = 0
     Loginforsøg_med_ukendte_brugere = 0
     Mislykkede_sudo_autentificeringer = 0
+    Ugyldige_linjer = 0
 
     with open(file_path, "r", encoding="utf-8") as file:
         for number, line in enumerate(file): #enumerate() pakker hver linje sammen med en tæller, som starter ved 0
@@ -65,15 +66,20 @@ if Path(file_path).is_file():
                     Rate_limit_exceeded = Rate_limit_exceeded + 1
 
             elif log_type == "linux_server":
-                timestamp, host, proces_pid, event_types = parse_linux_log(line)
-                linux_server_rows.append((number, timestamp, host, proces_pid, str(event_types)))
+                parsed = parse_linux_log(line)
+                if  parsed is None:
+                    Ugyldige_linjer = Ugyldige_linjer + 1
 
-                if "Mislykkede SSH-login" in event_types:
-                    Mislykkede_SSH_login = Mislykkede_SSH_login + 1
-                if "Loginforsøg med ukendte brugere" in event_types:
-                    Loginforsøg_med_ukendte_brugere = Loginforsøg_med_ukendte_brugere + 1
-                if "Mislykkede sudo-autentificeringer" in event_types:
-                    Mislykkede_sudo_autentificeringer = Mislykkede_sudo_autentificeringer + 1
+                else:
+                    timestamp, host, proces_pid, event_types = parse_linux_log(line)
+                    linux_server_rows.append((number, timestamp, host, proces_pid, str(event_types)))
+
+                    if "Mislykkede SSH-login" in event_types:
+                        Mislykkede_SSH_login = Mislykkede_SSH_login + 1
+                    if "Loginforsøg med ukendte brugere" in event_types:
+                        Loginforsøg_med_ukendte_brugere = Loginforsøg_med_ukendte_brugere + 1
+                    if "Mislykkede sudo-autentificeringer" in event_types:
+                        Mislykkede_sudo_autentificeringer = Mislykkede_sudo_autentificeringer + 1
 
 #INSERT ind i sqlite tabellerne
     if len(api_rows) > 0:
@@ -118,6 +124,7 @@ if Path(file_path).is_file():
         print("Mislykkede_SSH_login: ", Mislykkede_SSH_login)
         print("Loginforsøg_med_ukendte_brugere: ", Loginforsøg_med_ukendte_brugere)
         print("Mislykkede_sudo_autentificeringer: ", Mislykkede_sudo_autentificeringer)
+        print("Ugyldige_linjer: ", Ugyldige_linjer)
 
 else:
     print("Filen eksisterer ikke")

@@ -1,7 +1,7 @@
 def parse_api_log(line):
     #Første split: deler hele linjen ved hver "|"
     #Det bliver til:
-    #['timestamp=2026-10-21T08:05:40', 'client_id=C1001', 'source_ip=198.51.100.21', 'action=CREATE_ORDER']
+    #['timestamp=2026-10-21T08:05:40']
     parts = line.split("|")
 
     timestamp = ""

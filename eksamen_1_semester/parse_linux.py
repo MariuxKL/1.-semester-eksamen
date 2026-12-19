@@ -7,7 +7,7 @@ def parse_linux_log(line):
         proces_pid = parts[4]
     else:
         return None
-    
+
     event_types = []
     if "Failed password" in line:
         event_types.append("Mislykkede SSH-login")

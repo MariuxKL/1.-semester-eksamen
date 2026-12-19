@@ -104,7 +104,7 @@ if Path(file_path).is_file():
             """,
             row
             )
-#Commit og lukning af sqlite databasen
+#Commit til sqlite databasen
     connection.commit()
 
 #Print af tabulate og visning af mængden af sikkerhedshændelser baseret på krav fra casen
